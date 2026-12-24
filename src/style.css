@@ -1,0 +1,64 @@
+:root { --saf: #cf8a0c; --ink: #0b1537; --ivory: #fbf3e2; font-family: 'Alexandria Variable', 'Alexandria', system-ui, sans-serif; color: var(--ink); background: var(--saf) }
+* { box-sizing: border-box; margin: 0 }
+html { scrollbar-color: #7d4d00 var(--saf); scrollbar-width: thin }
+body { overflow-x: clip; -webkit-font-smoothing: antialiased }
+#first, #stage { position: fixed; inset: 0; width: 100%; height: 100lvh; z-index: -1 }
+#first img { width: 100%; height: 100%; object-fit: cover }
+@media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 16/9) { #first img { object-position: 0 50% } }
+#stage { opacity: 0; transition: opacity .5s } .live #stage { opacity: 1 }
+h1, h2, .mark, .cap, .price, input, .slip h2 { font-family: 'Aref Ruqaa', 'Alexandria Variable', serif; font-weight: 700 }
+header { position: fixed; inset: 0 0 auto; z-index: 5; display: flex; justify-content: flex-start; gap: clamp(22px, 2.6vw, 44px); align-items: center; padding: clamp(14px, 2.2vw, 30px) clamp(20px, 4vw, 64px); pointer-events: none; transition: opacity .4s }
+header.dim { opacity: 0 } header.dim:focus-within { opacity: 1 }
+header a, header button { pointer-events: auto; color: inherit; text-decoration: none; background: none; border: 0; font: 500 15px/1 'Alexandria Variable', sans-serif; padding: 12px 0; cursor: pointer }
+header .mark { font: 700 34px/1 'Aref Ruqaa', serif } header.dim * { pointer-events: none }
+nav { display: flex; gap: clamp(18px, 2.4vw, 38px) } [dir=ltr] header { justify-content: flex-end } nav :hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 4px }
+section { position: relative } #pad { position: absolute; left: 0; top: 0; width: min(35svh, 72vw); aspect-ratio: 1; border-radius: 50%; touch-action: none; cursor: grab } #pad:active { cursor: grabbing } .pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden }
+.hero { height: 100vh } .hero .pin { position: relative } .film { height: 780vh } .name { height: 250vh } .choose { height: 190vh } .order { height: 130vh }
+.say { position: absolute; inset-block-start: 21vh; right: clamp(24px, 4vw, 64px); width: min(31vw, 540px) }
+h1 { font-size: clamp(40px, 4.5vw, 84px); line-height: 1.32; text-wrap: balance } [dir=ltr] h1 { line-height: 1.12 }
+.now { margin-top: 22px; font-size: clamp(16px, 1.25vw, 21px) } time { font-weight: 600; font-variant-numeric: tabular-nums; margin-inline-start: .2em }
+.cue { display: flex; gap: 10px; align-items: center; margin-top: clamp(20px, 5vh, 52px); font-size: 16px; font-weight: 600 } .cue svg { width: 14px; height: 14px; animation: cue 2.4s ease-in-out infinite } @keyframes cue { 50% { transform: translateY(5px) } } @media (prefers-reduced-motion: reduce) { .cue svg { animation: none } } @media (max-aspect-ratio: 4/5) { .cue { margin-top: 14px; font-size: 14px } }
+.cap { position: absolute; visibility: hidden; font-size: clamp(32px, 3.5vw, 62px); line-height: 1.45; text-wrap: balance; will-change: transform, opacity; left: clamp(24px, 4vw, 64px); width: 25vw; top: 24vh }
+.cap.story { font: 500 clamp(17px, 1.42vw, 27px)/1.95 'Alexandria Variable', sans-serif; width: 23vw; text-wrap: pretty } [dir=ltr] .cap.story { line-height: 1.6 }
+#labels { position: absolute; inset: 0; opacity: 0; pointer-events: none } #labels span { position: absolute; left: 0; top: 0 } #labels i { position: absolute; background: var(--ink); opacity: .55 } #labels b { position: absolute; white-space: nowrap; font: 500 clamp(14px, 1.1vw, 19px)/1.3 'Alexandria Variable', sans-serif }
+.panel { will-change: opacity; position: absolute; top: 50%; right: clamp(24px, 5vw, 88px); width: min(33vw, 500px); transform: translateY(-50%) }
+h2 { font-size: clamp(38px, 3.8vw, 66px); line-height: 1.35 } [dir=ltr] h2 { line-height: 1.15 }
+input#engrave { width: 100%; margin-top: 26px; padding: 6px 2px 10px; font-size: clamp(30px, 2.7vw, 46px); color: var(--ink); background: none; border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; outline: 0 } input#engrave:focus { border-bottom-width: 4px; padding-bottom: 8px }
+.hint { margin-top: 18px; font-size: 16px; line-height: 1.8 }
+fieldset { border: 0; padding: 0; margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px 26px } legend { font-size: 15px; font-weight: 600; margin-bottom: 14px; padding: 0 }
+.sw { display: grid; justify-items: center; gap: 9px; cursor: pointer; font-size: 14px; min-width: 56px; position: relative } .sw input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; margin: 0 }
+.sw i { width: 50px; height: 50px; border-radius: 50%; background-size: 100% 100% !important; transition: transform .25s } .sw:hover i { transform: translateY(-2px) }
+.warm { position: fixed; top: 0; left: 0; display: flex; opacity: .004; pointer-events: none; will-change: opacity }
+.sw i.on, .sw input:checked + i { box-shadow: 0 0 0 4px var(--saf), 0 0 0 6px var(--ink) } .sw input:checked ~ span { font-weight: 600 } .sw input:focus-visible + i { outline: 2px solid var(--ink); outline-offset: 10px }
+.dial-lapis i { background: url(/sw-bead.webp) #143a92 } .dial-nile i { background: url(/sw-bead.webp) #0b6a55 } .dial-ivory i { background: url(/sw-bead.webp) #eee0c0 } .dial-black i { background: url(/sw-bead.webp) #17171a }
+.metal-steel i { background: url(/sw-steel.webp) } .metal-gold i { background: url(/sw-gold.webp) }
+.strap-tan i { background: url(/sw-bead.webp) #a4602c } .strap-brown i { background: url(/sw-bead.webp) #4d2c18 } .strap-black i { background: url(/sw-bead.webp) #1d1b1b }
+#sum2 { white-space: pre-line; margin-top: 16px; font-size: 18px; line-height: 1.9 } .price { margin-top: 20px; font-size: clamp(30px, 2.5vw, 44px) }
+.buy { margin-top: 26px; font: 600 18px/1 'Alexandria Variable', sans-serif; color: var(--ivory); background: var(--ink); border: 0; border-radius: 999px; padding: 21px 40px; cursor: pointer; transition: background .2s } .buy:hover { background: #1b2f74 }
+.concept { margin-top: 26px; font-size: 14px }
+dialog { border: 0; padding: 0; margin: auto; width: min(880px, 94vw); max-height: 94svh; color: var(--ink); background: var(--ivory); border-radius: 6px; box-shadow: 0 40px 120px #2a1500aa } dialog::backdrop { background: #3a1e00a8 }
+dialog[open] { animation: rise .5s cubic-bezier(.2, .8, .2, 1) } @keyframes rise { from { opacity: 0; transform: translateY(40px) } }
+.slip { display: grid; grid-template-columns: 46% 1fr } .slip canvas { width: 100%; height: 100%; object-fit: cover } .slip .in { padding: 36px 38px } .slip h2 { font-size: 34px }
+dl { margin: 18px 0 20px } dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 10px 0; border-bottom: 1px solid #0b153726 } dt { font-size: 15px } dd { font-weight: 600 } dd.cut { font: 700 26px/1.2 'Aref Ruqaa', serif } .slip p { font-size: 15px; line-height: 1.8 }
+@media (min-aspect-ratio: 4/5) { [dir=ltr] .panel { width: min(29vw, 460px) } [dir=ltr] .say { width: 28vw } [dir=ltr] h1 { font-size: clamp(34px, 3.5vw, 66px); line-height: 1.16 } [dir=ltr] .choose .sw { min-width: 50px } }
+@media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 3/2) { .panel, [dir=ltr] .panel { width: 27vw; right: 3.4vw } .choose fieldset { gap: 8px 6px } .choose .sw { min-width: 50px; font-size: 12px; gap: 6px } .choose .sw i { width: 40px; height: 40px } .choose h2 { font-size: 3.6vw } header { padding-inline: 3vw } nav { gap: 14px } header a, header button { font-size: 13px } h1 { font-size: 4vw } .say { width: 24vw; right: 3vw } [dir=ltr] h1 { font-size: 3vw } [dir=ltr] .say { width: 22vw } }
+@media (max-aspect-ratio: 4/5) {
+  header::before { content: ''; position: absolute; inset: 0 0 -26px; z-index: -1; background: linear-gradient(#e09a24e6 45%, #e09a2400); pointer-events: none }
+  header, [dir=ltr] header { padding: 14px 20px; justify-content: space-between } nav { gap: 18px } nav a, nav button { font-size: 14px } header .mark { font-size: 30px }
+  .say { inset-block-start: 88px; right: 22px; width: 62vw } h1 { font-size: clamp(33px, 9.4vw, 54px); line-height: 1.36 } .now { margin-top: 12px }
+  .cap, .cap.story { left: 22px; right: 22px; width: auto; top: auto; bottom: 5svh } .cap { font-size: clamp(27px, 7.4vw, 42px) } .cap.story { font-size: 16px; line-height: 1.85 } .cap.end { bottom: 12svh }
+  .panel { top: auto; bottom: 0; right: 0; left: 0; width: auto; transform: none; padding: 22px 22px max(24px, env(safe-area-inset-bottom)) } h2 { font-size: 34px }
+  input#engrave { margin-top: 8px } .hint { margin-top: 12px; font-size: 15px }
+  [dir=ltr] .say { width: 58vw; text-align: right } [dir=ltr] h1 { font-size: 7.4vw; line-height: 1.2 }
+  .panel { background: var(--saf); border-radius: 22px 22px 0 0; box-shadow: 0 -14px 50px #5a340055 } fieldset { margin-top: 14px; gap: 8px 20px; flex-wrap: nowrap } legend { margin-bottom: 8px } .sw i { width: 44px; height: 44px } .sw { gap: 6px; font-size: 13px }
+  .slip { grid-template-columns: 1fr; overflow: auto; max-height: 94svh } .slip canvas { height: 200px } .slip .in { padding: 22px } .buy { margin-top: 18px } dl { margin: 10px 0 14px } .slip h2 { font-size: 28px }
+}
+#tick { display: block; margin-top: 10px; padding: 6px 0; font: 600 16px/1.4 'Alexandria Variable', sans-serif; color: inherit; background: none; border: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px } @media (max-aspect-ratio: 4/5) { #tick { font-size: 14px; margin-top: 4px } }
+@media (max-aspect-ratio: 4/5) { body header { transition: opacity .18s } body.looking header { opacity: 0 } }
+#face { position: absolute; border-radius: 50%; touch-action: pan-y; cursor: none; z-index: 1 }
+#lens { position: absolute; left: 0; top: 0; z-index: 3; width: clamp(170px, 21vw, 340px); aspect-ratio: 1; pointer-events: none; opacity: 0; transition: opacity .18s } #lens.on { opacity: 1 }
+#lens i { position: absolute; inset: 0; border-radius: 50%; background: #1a1206 no-repeat; box-shadow: 0 0 0 3px #f6ead0, 0 0 0 4px #0b153766, 0 18px 50px #2a1500a6, inset 0 0 26px #0006 }
+.choose .panel { z-index: 2 } .choose .hint { margin-top: 24px }
+@media (max-aspect-ratio: 4/5) { .choose .hint { margin-top: 10px; font-size: 13px } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important } .film { height: 420vh } }

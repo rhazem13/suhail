@@ -1,0 +1,8 @@
+node_modules/
+raw/
+pylib/
+look/
+dist/
+portfolio/
+__pycache__/
+*.blend*

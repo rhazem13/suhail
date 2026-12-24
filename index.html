@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سهيل</title><meta name="description" content="ساعة ميكانيكية ترى قلبها من خلال نجمة."><meta name="theme-color" content="#c98200">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="./m/land/hero/still.webp" media="(min-aspect-ratio: 4/5)" fetchpriority="high">
+<link rel="preload" as="image" href="./m/port/hero/still.webp" media="(max-aspect-ratio: 4/5)" fetchpriority="high">
+</head>
+<body>
+<picture id="first" aria-hidden="true"><source media="(max-aspect-ratio: 4/5)" srcset="./m/port/hero/still.webp"><img src="./m/land/hero/still.webp" alt=""></picture>
+<canvas id="stage" aria-hidden="true"></canvas>
+<header>
+  <a class="mark" href="#top" data-t="brand">سهيل</a>
+  <nav><a href="#name" data-t="navName">الحفر</a><a href="#choose" data-t="navChoose">الألوان</a><a href="#order" data-t="navOrder">الطلب</a><button id="lang" lang="en">English</button></nav>
+</header>
+<main>
+  <section id="top" class="hero"><div class="pin"><div class="say">
+    <h1 data-t="h1">ساعة ترى قلبها من خلال نجمة</h1>
+    <p class="now"><span data-t="now">وهذا وقتك الآن</span> <time id="clock"></time><button id="tick" aria-pressed="false">اسمع دقّتها</button></p>
+    <p class="cue"><span data-t="cue">انزل لترى ما بداخلها</span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 4.5 7 9.5l5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+  </div></div></section>
+  <section id="film" class="film"><div class="pin">
+    <p class="cap" data-land=".135,.20" data-port=".125,.20" data-t="cap1">اثنتا عشرة ساعة، ونجمة باثني عشر رأسًا.</p>
+    <p class="cap story" data-land=".21,.285" data-port=".215,.33" data-t="cap2">على اسم سهيل، ثاني ألمع نجوم الليل. به عرف العرب طريقهم في البحر والصحراء، وبطلوعه عرفوا أن حرّ الصيف انكسر.</p>
+    <div id="labels" aria-hidden="true"></div>
+    <p class="cap end" data-land=".745,.86" data-port=".69,.85" data-t="cap3">ثم يعود كل جزء إلى مكانه.</p>
+  </div></section>
+  <section id="name" class="name"><div class="pin"><div id="pad" aria-hidden="true"></div><div class="panel">
+    <h2 data-t="nameH">اكتب اسمًا يبقى</h2>
+    <input id="engrave" maxlength="18" autocomplete="off" spellcheck="false" aria-label="الاسم المحفور على ظهر الساعة" data-la="nameA" enterkeyhint="done">
+    <p class="hint" data-t="nameP">حرّك الضوء فوق المعدن لترى الحفر.</p>
+  </div></div></section>
+  <section id="choose" class="choose"><div class="pin"><div id="face" aria-hidden="true"></div><div id="lens" aria-hidden="true"><i></i></div><div class="panel">
+    <h2 data-t="chooseH">اخترها كما تحب</h2>
+    <fieldset id="o-dial"><legend data-t="dial">المينا</legend></fieldset>
+    <fieldset id="o-metal"><legend data-t="metal">العلبة</legend></fieldset>
+    <fieldset id="o-strap"><legend data-t="strap">السوار</legend></fieldset>
+    <p class="hint" id="lensP"></p>
+  </div></div></section>
+  <section id="order" class="order"><div class="pin"><div class="panel">
+    <h2 id="sum"></h2>
+    <p id="sum2"></p>
+    <p class="price"><span id="price"></span></p>
+    <button id="buy" class="buy" data-t="buy">اطلب ساعتك</button>
+    <p class="concept" data-t="concept">سهيل علامة متخيّلة، والسعر للعرض فقط.</p>
+  </div></div></section>
+</main>
+<dialog id="done" aria-labelledby="doneH"><div class="slip">
+  <canvas id="slipimg" width="900" height="560" aria-hidden="true"></canvas>
+  <div class="in"><h2 id="doneH" data-t="doneH">هكذا سيصل الطلب</h2><dl id="slip"></dl>
+  <p data-t="doneP">هذه صفحة عرض: لم يُرسل طلب ولم يُدفع شيء.</p><button id="close" class="buy" data-t="close">العودة إلى الساعة</button></div>
+</div></dialog>
+<script type="module" src="/src/main.ts"></script>
+</body></html>
