@@ -61,4 +61,6 @@ dl { margin: 18px 0 20px } dl div { display: flex; justify-content: space-betwee
 #lens i { position: absolute; inset: 0; border-radius: 50%; background: #1a1206 no-repeat; box-shadow: 0 0 0 3px #f6ead0, 0 0 0 4px #0b153766, 0 18px 50px #2a1500a6, inset 0 0 26px #0006 }
 .choose .panel { z-index: 2 } .choose .hint { margin-top: 24px }
 @media (max-aspect-ratio: 4/5) { .choose .hint { margin-top: 10px; font-size: 13px } }
+@media (max-width: 430px) { [dir=ltr] header { padding-inline: 16px; gap: 14px } [dir=ltr] nav { gap: 13px } [dir=ltr] nav a, [dir=ltr] nav button { font-size: 13px } [dir=ltr] header .mark { font-size: 27px } }
+@media (max-width: 370px) { [dir=ltr] nav a[href='#order'] { display: none } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important } .film { height: 420vh } }
